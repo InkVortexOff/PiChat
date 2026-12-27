@@ -1,0 +1,140 @@
+name: PiChat
+version: '${project.version}'
+main: pi6.f1xal.ru.PiChat
+api-version: '26.2'
+author: f1xal
+description: Плагин на чат
+
+depend:
+  - PiLib
+
+softdepend:
+  - DiscordSRV
+  - LuckPerms
+
+commands:
+  pm:
+    description: Личное сообщение
+    usage: /pm <игрок> <сообщение>
+    aliases: [m, msg, tell, w]
+
+  global:
+    description: Глобальный чат
+    usage: /global <сообщение>
+    aliases: [g]
+
+  ignore:
+    description: Игнорировать игрока в личных сообщениях
+    usage: /ignore <игрок>
+
+  spy:
+    description: Слежка за локальным чатом
+    usage: /spy <on|off>
+
+  mute:
+    description: Заглушить игрока
+    usage: /mute <игрок> [причина]
+
+  unmute:
+    description: Разглушить игрока
+    usage: /unmute <игрок>
+
+  tempmute:
+    description: Временная заглушка игрока
+    usage: /tempmute <игрок> <время> [причина]
+
+  muteip:
+    description: Заглушить по IP
+    usage: /muteip <игрок|IP> [причина]
+
+  unmuteip:
+    description: Разглушить IP
+    usage: /unmuteip <игрок|IP>
+
+  tempmuteip:
+    description: Временная заглушка по IP
+    usage: /tempmuteip <игрок|IP> <время> [причина]
+
+  chatlog:
+    description: История сообщений игрока, включая шёпот
+    usage: /chatlog <игрок> [количество]
+    aliases: [clog, chatlogs]
+
+permissions:
+  pichat.*:
+    description: Все права PiChat
+    default: op
+    children:
+      pichat.global: true
+      pichat.pm: true
+      pichat.ignore: true
+      pichat.spy: true
+      pichat.mute: true
+      pichat.tempmute: true
+      pichat.unmute: true
+      pichat.muteip: true
+      pichat.tempmuteip: true
+      pichat.unmuteip: true
+      pichat.chatlog: true
+      pichat.bypass: true
+
+  pichat.global:
+    description: Доступ к глобальному чату
+    default: true
+
+  pichat.pm:
+    description: Доступ к личным сообщениям
+    default: true
+
+  pichat.ignore:
+    description: Доступ к /ignore
+    default: true
+
+  pichat.spy:
+    description: Доступ к /spy
+    default: op
+
+  pichat.mute:
+    description: Доступ к /mute
+    default: op
+
+  pichat.tempmute:
+    description: Доступ к /tempmute
+    default: op
+
+  pichat.unmute:
+    description: Доступ к /unmute
+    default: op
+
+  pichat.muteip:
+    description: Доступ к /muteip
+    default: op
+
+  pichat.tempmuteip:
+    description: Доступ к /tempmuteip
+    default: op
+
+  pichat.unmuteip:
+    description: Доступ к /unmuteip
+    default: op
+
+  pichat.chatlog:
+    description: Доступ к /chatlog (история сообщений и шёпота)
+    default: op
+
+  pichat.bypass:
+    description: Обход ограничений чата
+    default: op
+
+  pichat.moderator:
+    description: Модератор чата — мьют, размьют, темпмьют, чатлог
+    default: op
+    children:
+      pichat.mute: true
+      pichat.unmute: true
+      pichat.tempmute: true
+      pichat.muteip: true
+      pichat.unmuteip: true
+      pichat.tempmuteip: true
+      pichat.chatlog: true
+      pichat.bypass: true

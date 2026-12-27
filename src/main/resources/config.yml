@@ -1,0 +1,86 @@
+settings:
+  local-radius: 100
+  required-playtime-minutes: 5
+  global-prefix: "!"
+
+# Анти-брань: запрещённые слова (без учёта регистра).
+# Сообщение будет заблокировано, если содержит одно из них.
+# Чтобы разрешить слово, добавьте его в exceptions.
+censorship:
+  enabled: true
+  # Заменять запрещённые слова звёздочками (false — блокировать сообщение целиком)
+  replace-with-asterisks: false
+  words:
+    - "бля"
+    - "сука"
+    - "хуй"
+    - "пизд"
+    - "ёб"
+    - "еба"
+    - "нах"
+    - "пидор"
+    - "гандон"
+    - "шлюха"
+    - "нигер"
+    - "fuck"
+    - "shit"
+    - "bitch"
+    - "nigg"
+  # Слова, которые не считаются матом (например, бытовые)
+  exceptions:
+    - "блю"
+  # Сообщение, если сообщение заблокировано
+  block-message: "&cПожалуйста, не ругайтесь в чате."
+  # Право, обходящее фильтр
+  bypass-permission: "pichat.bypass"
+
+logging:
+  # Писать ли сообщения в файл logs/log-yy-mm-dd.txt ([чч-мм-сс] тип игрок: текст).
+  enabled: true
+  # Папка для файлов лога (внутри папки плагина).
+  folder: "logs"
+  # Сколько последних сообщений держать в памяти для /chatlog.
+  memory-size: 1000
+  log-local: true
+  log-global: true
+  log-whispers: true
+
+messages:
+  join: "{prefix}&a{player} Присоединился"
+  first-join: "{prefix}&a{player} Присоединился &7(&eвпервые&7)"
+  quit: "{prefix}&c{player} вышел"
+
+  local-format: "&1[Л] {prefix} &r{player}: &f{message}"
+  global-format: "&b[Г] {prefix} &r{player}: &f{message}"
+  spy-format: "&8[SPY] {prefix} &7[Л] &r{player}: &f{message}"
+
+  no-permission: "&cНедостаточно прав."
+  not-player: "&cКоманда доступна только игроку."
+
+  playtime-required: "&cЧтобы писать в чат, отыграйте минимум {minutes} мин."
+  muted: "&cВы заглушены. Причина: {reason}. Осталось: {time}"
+  ip-muted: "&cВаш IP заглушен. Причина: {reason}. Осталось: {time}"
+
+  chatlog-usage: "&cИспользование: /chatlog <игрок> [количество]"
+  chatlog-empty: "&7Сообщений игрока &e{player}&7 не найдено."
+  chatlog-header: "&6Сообщения &e{player}&6 (&e{count}&6):"
+  chatlog-entry-global: "&8[{time}] &b[Г] &f{player}&7: &f{message}"
+  chatlog-entry-local: "&8[{time}] &7[Л] &f{player}&7: &f{message}"
+  chatlog-entry-private: "&8[{time}] &d[Ш] &f{from} &7-> &f{to}&7: &f{message}"
+
+discord:
+  enabled: true
+
+  send-global: true
+  send-local: false
+  send-join-quit: true
+  send-whispers: true
+
+  # Если конкретный канал не указан, используется этот канал
+  default-channel-id: ""
+
+  # ID каналов Discord. Указывать в кавычках.
+  global-channel-id: ""
+  local-channel-id: ""
+  join-quit-channel-id: ""
+  whisper-channel-id: ""
